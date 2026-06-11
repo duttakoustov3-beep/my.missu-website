@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>I Miss You Heart</title>
+
+<style>
+body{
+    margin:0;
+    background:#000;
+    overflow:hidden;
+    font-family:Arial,sans-serif;
+}
+
+#heart{
+    width:100vw;
+    height:100vh;
+    position:relative;
+}
+
+.love{
+    position:absolute;
+    color:#cc376e;
+    font-size:20px;
+    text-shadow:
+        0 0 5px #fff,
+        0 0 10px #ff8fb8,
+        0 0 20px #ff8fb8;
+    white-space:nowrap;
+    transform:translate(-50%,-50%) rotate(-30deg);
+    opacity:0;
+    transition:0.8s;
+}
+
+.center-text{
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    text-align:center;
+    color:white;
+    opacity:0;
+    max-width:800px;
+}
+
+.main-line{
+    font-size:46px;
+    font-weight:bold;
+    color:#ffd6e7;
+    letter-spacing:2px;
+    text-shadow:
+        0 0 10px #fff,
+        0 0 20px #ff8fb8,
+        0 0 40px #ff8fb8;
+}
+
+.sub-line{
+    margin-top:20px;
+    font-size:24px;
+    line-height:1.7;
+    color:#f5f5f5;
+    text-shadow:0 0 10px rgba(255,255,255,0.6);
+}
+
+.show{
+    animation:fadeIn 4s forwards;
+}
+
+@keyframes fadeIn{
+    from{
+        opacity:0;
+        transform:translate(-50%,-50%) scale(0.8);
+    }
+    to{
+        opacity:1;
+        transform:translate(-50%,-50%) scale(1);
+    }
+}
+</style>
+</head>
+
+<body>
+
+<div id="heart"></div>
+
+<div id="message" class="center-text">
+    <div class="main-line">
+        I Still Miss You
+    </div>
+
+    <div class="sub-line">
+        The stars still shine,<br>
+        but the sky hasn't felt the same since you left.
+    </div>
+</div>
+
+<script>
+
+const heart = document.getElementById("heart");
+const message = document.getElementById("message");
+
+let points = [];
+
+for(let t = 0; t < Math.PI * 2; t += 0.08){
+
+    let x = 16 * Math.pow(Math.sin(t),3);
+
+    let y =
+        13 * Math.cos(t)
+        - 5 * Math.cos(2*t)
+        - 2 * Math.cos(3*t)
+        - Math.cos(4*t);
+
+    points.push({
+        x: window.innerWidth/2 + x*18,
+        y: window.innerHeight/2 - y*18
+    });
+}
+
+let i = 0;
+
+const interval = setInterval(() => {
+
+    if(i >= points.length){
+
+        clearInterval(interval);
+
+        setTimeout(() => {
+            message.classList.add("show");
+        },1000);
+
+        return;
+    }
+
+    const text = document.createElement("div");
+
+    text.className = "love";
+    text.innerHTML = "I Miss You";
+
+    text.style.left = points[i].x + "px";
+    text.style.top = points[i].y + "px";
+
+    heart.appendChild(text);
+
+    setTimeout(() => {
+        text.style.opacity = "1";
+    },50);
+
+    i++;
+
+},120);
+
+</script>
+
+</body>
+</html>
